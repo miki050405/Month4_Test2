@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+
+        <h2 class="mb-4 text-center">Регистрация</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">Имя пользователя</label>
+                {{ form.username }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Пароль</label>
+                {{ form.password1 }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Подтвердите пароль</label>
+                {{ form.password2 }}
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">
+                Зарегистрироваться
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

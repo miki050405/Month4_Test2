@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-body">
+        {% if note.is_pinned %}
+            <span class="badge bg-warning text-dark mb-2">Закреплена</span>
+        {% endif %}
+
+        <h2>{{ note.title }}</h2>
+
+        <p class="mt-3">{{ note.content }}</p>
+
+        <p><b>Категория:</b>
+            {% if note.category %}
+                {{ note.category.name }}
+            {% else %}
+                Без категории
+            {% endif %}
+        </p>
+
+        <p><b>Автор:</b> {{ note.user.username }}</p>
+        <p><b>Создана:</b> {{ note.created_at }}</p>
+        <p><b>Обновлена:</b> {{ note.updated_at }}</p>
+
+        <a href="{% url 'notes' %}" class="btn btn-dark">Назад</a>
+        <a href="{% url 'update_note' note.pk %}" class="btn btn-secondary">Изменить</a>
+        <a href="{% url 'delete_note' note.pk %}" class="btn btn-danger">Удалить</a>
+    </div>
+</div>
+
+{% endblock %}

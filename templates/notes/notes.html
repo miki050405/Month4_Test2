@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заметки{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Мои заметки</h2>
+
+    <a href="{% url 'create_note' %}" class="btn btn-dark">
+        Создать заметку
+    </a>
+</div>
+
+<div class="dropdown mb-4">
+
+    <button class="btn btn-outline-dark dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown">
+
+        Категории
+
+    </button>
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item"
+               href="{% url 'notes' %}">
+                Все заметки
+            </a>
+        </li>
+
+        {% for category in categories %}
+
+            <li>
+                <a class="dropdown-item"
+                   href="{% url 'notes_by_category' category.id %}">
+
+                    {{ category.name }}
+
+                </a>
+            </li>
+
+        {% empty %}
+
+            <li>
+                <span class="dropdown-item">
+                    Категорий нет
+                </span>
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+<div class="row">
+    {% for note in notes %}
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    {% if note.is_pinned %}
+                        <span class="badge bg-warning text-dark mb-2">
+                            Закреплена
+                        </span>
+                    {% endif %}
+
+                    <h5 class="card-title">
+                        {{ note.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ note.content|truncatechars:100 }}
+                    </p>
+
+                    <p class="mb-1">
+                        <b>Категория:</b>
+
+                        {% if note.category %}
+                            {{ note.category.name }}
+                        {% else %}
+                            Без категории
+                        {% endif %}
+                    </p>
+
+                    <p class="mb-3">
+                        <b>Автор:</b>
+                        {{ note.user.username }}
+                    </p>
+
+                    <a href="{% url 'note' note.pk %}"
+                       class="btn btn-primary btn-sm">
+                        Читать
+                    </a>
+
+                    <a href="{% url 'update_note' note.pk %}"
+                       class="btn btn-secondary btn-sm">
+                        Изменить
+                    </a>
+
+                    <a href="{% url 'delete_note' note.pk %}"
+                       class="btn btn-danger btn-sm">
+                        Удалить
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>У вас пока нет заметок.</p>
+
+    {% endfor %}
+</div>
+
+{% endblock %}
